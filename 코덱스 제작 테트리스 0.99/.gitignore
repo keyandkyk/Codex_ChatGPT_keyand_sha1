@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.py[cod]
+artifacts/
+build/
+dist/*
+!dist/Tetris-0.99.exe
