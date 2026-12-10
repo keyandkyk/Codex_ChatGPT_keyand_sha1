@@ -1,0 +1,222 @@
+{
+  "app_version": "1.0",
+  "source_commit": "362cfe35d9e450f1347e1f3f0aca75eb8d6066b1",
+  "workflow_run": "https://github.com/keyandkyk/Codex_ChatGPT_keyand_sha1/actions/runs/48570707397",
+  "targets": {
+    "windows-x86_64": "Windows 10/11 x64",
+    "ubuntu-x86_64": "Ubuntu 22.04+ x86-64 desktop"
+  },
+  "sha256": {
+    "Tetris-1.0.exe": "4e549c1b522f65c6d3c41a8af075a2a99ee72642614720bd2e7f8e179a9758bd",
+    "Tetris-1.0-Ubuntu-x86_64": "8751e1a55ef31be4c5670b7d6ee2f28a8ab9dd5a69b655388c342c0660e9b803",
+    "qt_tetris-1.0-source.zip": "354819758bd315c94243c3c291cf59b76166933400f675c4f372bb0a3099d0e8"
+  },
+  "smoke_reports": {
+    "windows-x86_64": {
+      "success": true,
+      "errors": [],
+      "platform": "Windows-2025Server-10.0.26100-SP0",
+      "python": "3.12.10",
+      "app_version": "1.0",
+      "qt_version": "6.12.1",
+      "frozen": true,
+      "bundle_root": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\_MEI000019942",
+      "checks": {
+        "bundled_assets": true,
+        "event_loop": true,
+        "start_hold": true,
+        "drop_render": true,
+        "pause_resume": true,
+        "credits_render": true,
+        "restart": true,
+        "audio_decode": true,
+        "audio_playback": "skipped-no-output-device",
+        "shutdown": true
+      },
+      "audio": {
+        "device_available": false,
+        "audible_playback_verified": false,
+        "decoding_verified": true,
+        "backend_playback_verified": false,
+        "decoded_files": {
+          "bgm": 1411200,
+          "soft_drop": 3088,
+          "hard_drop": 10584,
+          "clear_1": 14774,
+          "clear_2": 18742,
+          "clear_3": 22712,
+          "clear_4": 30870,
+          "hold": 14774
+        },
+        "status": "unverified-no-output-device",
+        "backend_message": "오디오 출력 장치 없음 · 무음 모드"
+      },
+      "assets": {
+        "bgm.wav": {
+          "path": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\_MEI000019942\\assets\\audio\\bgm.wav",
+          "frames": 705600,
+          "sample_rate": 22050,
+          "valid": true
+        },
+        "soft_drop.wav": {
+          "path": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\_MEI000019942\\assets\\audio\\soft_drop.wav",
+          "frames": 1544,
+          "sample_rate": 22050,
+          "valid": true
+        },
+        "hard_drop.wav": {
+          "path": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\_MEI000019942\\assets\\audio\\hard_drop.wav",
+          "frames": 5292,
+          "sample_rate": 22050,
+          "valid": true
+        },
+        "clear_1.wav": {
+          "path": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\_MEI000019942\\assets\\audio\\clear_1.wav",
+          "frames": 7387,
+          "sample_rate": 22050,
+          "valid": true
+        },
+        "clear_2.wav": {
+          "path": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\_MEI000019942\\assets\\audio\\clear_2.wav",
+          "frames": 9371,
+          "sample_rate": 22050,
+          "valid": true
+        },
+        "clear_3.wav": {
+          "path": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\_MEI000019942\\assets\\audio\\clear_3.wav",
+          "frames": 11356,
+          "sample_rate": 22050,
+          "valid": true
+        },
+        "clear_4.wav": {
+          "path": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\_MEI000019942\\assets\\audio\\clear_4.wav",
+          "frames": 15435,
+          "sample_rate": 22050,
+          "valid": true
+        },
+        "hold.wav": {
+          "path": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\_MEI000019942\\assets\\audio\\hold.wav",
+          "frames": 7387,
+          "sample_rate": 22050,
+          "valid": true
+        },
+        "LICENSE": {
+          "path": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\_MEI000019942\\LICENSE",
+          "valid": true
+        },
+        "CREDITS.txt": {
+          "path": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\_MEI000019942\\assets\\audio\\CREDITS.txt",
+          "valid": true
+        }
+      }
+    },
+    "ubuntu-x86_64": {
+      "success": true,
+      "errors": [],
+      "platform": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.35",
+      "python": "3.12.16",
+      "app_version": "1.0",
+      "qt_version": "6.12.1",
+      "frozen": true,
+      "bundle_root": "/tmp/_MEI0000196fg68XgF",
+      "checks": {
+        "bundled_assets": true,
+        "event_loop": true,
+        "start_hold": true,
+        "drop_render": true,
+        "pause_resume": true,
+        "credits_render": true,
+        "restart": true,
+        "audio_decode": true,
+        "audio_playback": true,
+        "shutdown": true
+      },
+      "audio": {
+        "device_available": true,
+        "audible_playback_verified": false,
+        "decoding_verified": true,
+        "backend_playback_verified": true,
+        "decoded_files": {
+          "bgm": 1411200,
+          "soft_drop": 3088,
+          "hard_drop": 10584,
+          "clear_1": 14774,
+          "clear_2": 18742,
+          "clear_3": 22712,
+          "clear_4": 30870,
+          "hold": 14774
+        },
+        "status": "muted-backend-verified",
+        "bgm_position_ms": 92,
+        "effects_ready": [
+          "clear_1",
+          "clear_2",
+          "clear_3",
+          "clear_4",
+          "hard_drop",
+          "hold",
+          "soft_drop"
+        ],
+        "backend_message": ""
+      },
+      "assets": {
+        "bgm.wav": {
+          "path": "/tmp/_MEI0000196fg68XgF/assets/audio/bgm.wav",
+          "frames": 705600,
+          "sample_rate": 22050,
+          "valid": true
+        },
+        "soft_drop.wav": {
+          "path": "/tmp/_MEI0000196fg68XgF/assets/audio/soft_drop.wav",
+          "frames": 1544,
+          "sample_rate": 22050,
+          "valid": true
+        },
+        "hard_drop.wav": {
+          "path": "/tmp/_MEI0000196fg68XgF/assets/audio/hard_drop.wav",
+          "frames": 5292,
+          "sample_rate": 22050,
+          "valid": true
+        },
+        "clear_1.wav": {
+          "path": "/tmp/_MEI0000196fg68XgF/assets/audio/clear_1.wav",
+          "frames": 7387,
+          "sample_rate": 22050,
+          "valid": true
+        },
+        "clear_2.wav": {
+          "path": "/tmp/_MEI0000196fg68XgF/assets/audio/clear_2.wav",
+          "frames": 9371,
+          "sample_rate": 22050,
+          "valid": true
+        },
+        "clear_3.wav": {
+          "path": "/tmp/_MEI0000196fg68XgF/assets/audio/clear_3.wav",
+          "frames": 11356,
+          "sample_rate": 22050,
+          "valid": true
+        },
+        "clear_4.wav": {
+          "path": "/tmp/_MEI0000196fg68XgF/assets/audio/clear_4.wav",
+          "frames": 15435,
+          "sample_rate": 22050,
+          "valid": true
+        },
+        "hold.wav": {
+          "path": "/tmp/_MEI0000196fg68XgF/assets/audio/hold.wav",
+          "frames": 7387,
+          "sample_rate": 22050,
+          "valid": true
+        },
+        "LICENSE": {
+          "path": "/tmp/_MEI0000196fg68XgF/LICENSE",
+          "valid": true
+        },
+        "CREDITS.txt": {
+          "path": "/tmp/_MEI0000196fg68XgF/assets/audio/CREDITS.txt",
+          "valid": true
+        }
+      }
+    }
+  }
+}
