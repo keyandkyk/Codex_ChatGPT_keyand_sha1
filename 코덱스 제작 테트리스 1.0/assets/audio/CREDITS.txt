@@ -1,0 +1,29 @@
+테트리스 1.0 · 음악 출처와 라이선스
+
+배경음악
+곡명: 코로베이니키 / Korobeiniki / Коробейники
+원 선율: 러시아 전통 민요 · 퍼블릭 도메인
+편곡·합성: 이 프로젝트의 tools/generate_audio.py
+파일: assets/audio/bgm.wav
+
+전통 민요 선율을 직접 음표로 입력하고, 전자음 리드·베이스·분산화음·리듬을 새로 편곡했습니다. 120 BPM, A단조, 16마디, 32초 반복 재생용 음원입니다.
+
+이번 프로젝트에서 새로 작성한 편곡·합성 음원·생성 코드는 GPL-3.0-only로 제공합니다. 원 선율의 퍼블릭 도메인 지위는 이번 편곡의 라이선스와 별개입니다. 민요 자체를 이 프로젝트의 창작곡이라고 주장하지 않습니다.
+
+Nintendo 테트리스 등의 기존 게임 녹음, 게임용 편곡, 외부 MIDI·샘플·음원 파일은 사용하지 않았습니다. 다운로드한 제삼자 오픈소스 음원이나 그 음원의 저작권자에게 귀속되는 파일은 포함하지 않습니다.
+
+효과음
+soft_drop.wav, hard_drop.wav, clear_1.wav, clear_2.wav,
+clear_3.wav, clear_4.wav, hold.wav
+이 프로젝트에서 직접 합성한 효과음이며 GPL-3.0-only로 제공합니다.
+
+생성·배포
+모든 WAV: 22,050 Hz, 16-bit, 모노 PCM
+재생성: python tools/generate_audio.py
+GPL v3 전문: 저장소 루트 또는 소스 ZIP 최상위의 LICENSE
+라이선스 원문: https://www.gnu.org/licenses/gpl-3.0.html
+Python·Qt 등 외부 라이브러리에는 각 라이브러리의 라이선스가 적용됩니다.
+
+곡 정보 참고
+https://en.wikipedia.org/wiki/Korobeiniki
+곡의 배경 설명을 위한 참고 주소이며, 구현에 음원이나 MIDI를 가져온 출처가 아닙니다. 위 편곡·합성 음원은 생성 코드에서 재현할 수 있습니다.
