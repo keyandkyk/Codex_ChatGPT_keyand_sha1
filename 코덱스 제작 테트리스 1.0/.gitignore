@@ -5,4 +5,9 @@ artifacts/
 build/
 dist/*
 !dist/Tetris-1.0.exe
+!dist/Tetris-1.0-Ubuntu-x86_64
 !dist/qt_tetris-1.0-source.zip
+!dist/SHA256SUMS.txt
+!dist/BUILD_INFO.json
+!dist/THIRD_PARTY_LICENSES/
+!dist/THIRD_PARTY_LICENSES/**

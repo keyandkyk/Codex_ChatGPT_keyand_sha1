@@ -1,0 +1,144 @@
+name: Build Tetris 1.0 desktop binaries
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-tetris.yml'
+      - '코덱스 제작 테트리스 1.0/**'
+      - '!코덱스 제작 테트리스 1.0/dist/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tetris-binaries-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Native build (${{ matrix.target }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: windows-x86_64
+            script: build_exe.py
+            binary: Tetris-1.0.exe
+          - os: ubuntu-22.04
+            target: ubuntu-x86_64
+            script: build_linux.py
+            binary: Tetris-1.0-Ubuntu-x86_64
+    defaults:
+      run:
+        shell: bash
+        working-directory: '코덱스 제작 테트리스 1.0'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Install Ubuntu desktop runtime dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgl1 libegl1 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-xinerama0 libasound2 libpulse0 pulseaudio xvfb fonts-noto-cjk
+      - name: Install pinned build dependencies
+        run: python -m pip install -r requirements-build.txt
+      - name: Test source
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python -m unittest discover -s tests -v
+      - name: Build standalone executable
+        run: python '${{ matrix.script }}'
+      - name: Start virtual Ubuntu display and audio
+        if: runner.os == 'Linux'
+        run: |
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=tetris_ci
+          pactl set-default-sink tetris_ci
+      - name: Run the frozen executable and verify bundled resources
+        env:
+          TETRIS_BINARY: ${{ matrix.binary }}
+          TETRIS_TARGET: ${{ matrix.target }}
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, subprocess, sys
+          binary = pathlib.Path('dist', os.environ['TETRIS_BINARY']).resolve()
+          report = pathlib.Path('artifacts', 'smoke-' + os.environ['TETRIS_TARGET'] + '.json').resolve()
+          report.parent.mkdir(exist_ok=True)
+          command = [str(binary), '--smoke-test', str(report)]
+          if sys.platform == 'linux':
+              command = ['xvfb-run', '-a', *command]
+          subprocess.run(command, check=True, timeout=90)
+          result = json.loads(report.read_text(encoding='utf-8'))
+          assert result['success'] and result['frozen'], result
+          assert result['app_version'] == '1.0', result
+          assert result['audio']['decoding_verified'], result
+          if sys.platform == 'linux':
+              assert result['audio']['device_available'], result
+              assert result['audio']['backend_playback_verified'], result
+          print(json.dumps(result, ensure_ascii=True, indent=2))
+          PY
+      - name: Upload verified native package
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: tetris-1.0-${{ matrix.target }}
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+          path: |
+            코덱스 제작 테트리스 1.0/dist/${{ matrix.binary }}
+            코덱스 제작 테트리스 1.0/dist/THIRD_PARTY_LICENSES/${{ matrix.target }}/
+            코덱스 제작 테트리스 1.0/artifacts/smoke-${{ matrix.target }}.json
+
+  publish:
+    name: Publish binaries in the 1.0 directory
+    needs: build
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: tetris-1.0-*
+          path: ${{ runner.temp }}/tetris-artifacts
+          merge-multiple: true
+      - name: Assemble binaries, licenses, source and checksums
+        env:
+          ARTIFACT_DIRECTORY: ${{ runner.temp }}/tetris-artifacts
+          SOURCE_COMMIT: ${{ github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python '코덱스 제작 테트리스 1.0/tools/prepare_binary_release.py' "$ARTIFACT_DIRECTORY" --source-commit "$SOURCE_COMMIT" --run-url "$RUN_URL"
+      - name: Commit verified files without overwriting newer source
+        env:
+          SOURCE_COMMIT: ${{ github.sha }}
+        run: |
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$SOURCE_COMMIT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- '코덱스 제작 테트리스 1.0/dist'
+          git update-index --chmod=+x -- '코덱스 제작 테트리스 1.0/dist/Tetris-1.0-Ubuntu-x86_64'
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -m 'Publish Windows and Ubuntu Tetris 1.0 executables'
+          git push origin HEAD:main

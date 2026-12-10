@@ -18,12 +18,13 @@ def package_source(output: Path | None = None) -> Path:
     if not license_file.is_file():
         license_file = ROOT.parent / "LICENSE"
     filenames = (
-        "main.py", "tetris_engine.py", "sound_manager.py", "version.py",
+        "main.py", "runtime_check.py", "tetris_engine.py", "sound_manager.py", "version.py",
         "requirements.txt", "requirements-build.txt", "run.bat", "build_exe.py",
+        "build_linux.py", "build_support.py",
         "README.md", "CHANGELOG.md", ".gitignore",
     )
     files = {name: ROOT / name for name in filenames}
-    for pattern in ("tests/*.py", "tools/*.py", "assets/audio/*"):
+    for pattern in ("tests/*.py", "tools/*.py", "assets/audio/*", "licenses/**/*"):
         for path in ROOT.glob(pattern):
             if path.is_file():
                 files[path.relative_to(ROOT).as_posix()] = path

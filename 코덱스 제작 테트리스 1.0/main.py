@@ -493,12 +493,31 @@ class MainWindow(QMainWindow):
         super().closeEvent(event)
 
 
-def main() -> int:
-    app = QApplication(sys.argv)
+def _create_application(arguments: list[str]) -> QApplication:
+    app = QApplication(arguments)
     app.setApplicationName("테트리스")
     app.setApplicationVersion(APP_VERSION)
     app.setStyle("Fusion")
     app.setFont(QFont("Malgun Gothic", 10))
+    return app
+
+
+def main() -> int:
+    # Keep Qt's own command-line options intact while consuming the developer
+    # check flag before QApplication or any interactive startup dialog exists.
+    import argparse
+
+    parser = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+    parser.add_argument("--smoke-test", metavar="REPORT_PATH")
+    arguments, qt_arguments = parser.parse_known_args(sys.argv[1:])
+    application_arguments = [sys.argv[0], *qt_arguments]
+    if arguments.smoke_test is not None:
+        # A static import lets PyInstaller collect this check in both builds.
+        from runtime_check import run_smoke_test
+        return run_smoke_test(arguments.smoke_test,
+                              lambda: _create_application(application_arguments),
+                              MainWindow)
+    app = _create_application(application_arguments)
     window = MainWindow()
     screen = app.primaryScreen()
     if screen:
