@@ -12,6 +12,9 @@ on:
 permissions:
   contents: read
 
+env:
+  PYTHONUTF8: '1'
+
 concurrency:
   group: tetris-binaries-${{ github.ref }}
   cancel-in-progress: false
@@ -49,7 +52,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libgl1 libegl1 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-xinerama0 libasound2 libpulse0 pulseaudio xvfb fonts-noto-cjk
+          sudo apt-get install -y libgl1 libegl1 libopengl0 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-xinerama0 libasound2 libpulse0 libva-drm2 libva2 libva-x11-2 libdrm2 libxrandr2 libxext6 pulseaudio xvfb fonts-noto-cjk
       - name: Install pinned build dependencies
         run: python -m pip install -r requirements-build.txt
       - name: Test source

@@ -81,6 +81,9 @@ def _copy_dependency_notices(root: Path, target: str) -> Path:
 
 def build_options(root: Path, target: str) -> tuple[list[str], Path]:
     """Validate resources and return PyInstaller flags and generated notices."""
+    # Windows redirected output can use cp1252 even with a Korean project path.
+    if sys.stdout is not None and hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
     audio_dir = root / "assets" / "audio"
     for name in REQUIRED_AUDIO:
         if not (audio_dir / name).is_file():
@@ -114,5 +117,5 @@ def finish_build(executable: Path, notices: Path, target: str) -> None:
     if destination.exists():
         shutil.rmtree(destination)
     shutil.copytree(notices, destination)
-    print(f"Built: {executable} ({size:,} bytes)")
-    print(f"Dependency notices: {destination}")
+    print(f"Built: {executable.name} ({size:,} bytes)")
+    print(f"Dependency notices: dist/THIRD_PARTY_LICENSES/{target}")
