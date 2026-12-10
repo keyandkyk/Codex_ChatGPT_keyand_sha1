@@ -33,7 +33,7 @@ Ubuntu 데스크톱에 Qt의 X11 연동 라이브러리가 없다면 설치해�
 
 ```sh
 sudo apt-get install libxcb-cursor0 libxkbcommon-x11-0 libegl1 libopengl0 \
-  libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 \
+  libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 \
   libva-drm2 libva2 libva-x11-2 libdrm2 libxrandr2 libxext6
 ```
 

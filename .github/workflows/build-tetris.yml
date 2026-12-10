@@ -52,9 +52,23 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libgl1 libegl1 libopengl0 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-xinerama0 libasound2 libpulse0 libva-drm2 libva2 libva-x11-2 libdrm2 libxrandr2 libxext6 pulseaudio xvfb fonts-noto-cjk
+          sudo apt-get install -y libgl1 libegl1 libopengl0 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-xinerama0 libxcb-shape0 libasound2 libpulse0 libva-drm2 libva2 libva-x11-2 libdrm2 libxrandr2 libxext6 pulseaudio xvfb fonts-noto-cjk
       - name: Install pinned build dependencies
         run: python -m pip install -r requirements-build.txt
+      - name: Check Ubuntu Qt plugin dependencies
+        if: runner.os == 'Linux'
+        run: |
+          python - <<'PY'
+          import pathlib, subprocess, PySide6
+          qt = pathlib.Path(PySide6.__file__).parent / 'Qt'
+          missing = []
+          for relative in ('lib/libQt6Multimedia.so.6', 'plugins/platforms/libqxcb.so', 'plugins/multimedia/libffmpegmediaplugin.so'):
+              output = subprocess.check_output(['ldd', str(qt / relative)], text=True)
+              missing.extend(relative + ': ' + line.strip() for line in output.splitlines() if 'not found' in line)
+          if missing:
+              raise SystemExit('\n'.join(missing))
+          print('Qt GUI and multimedia plugin dependencies resolved')
+          PY
       - name: Test source
         env:
           QT_QPA_PLATFORM: offscreen
